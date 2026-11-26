@@ -1,53 +1,60 @@
 # Clarity website
 
-Static promotional site at **https://teejay.dev/clarity-website/**, published from the public `thomas-nicholson/clarity-website` GitHub Pages project. No runtime framework, analytics, advertising trackers, cookies, external fonts or payments. The existing Android privacy site is separate and preserved.
-
-## Release focus
-
-**V1 — Public Release:** this independently deployed promotional site supports the current Android release and the existing iPhone waiting list. Review current routes, readability, support/privacy and signup behaviour without advertising unbuilt features. Marketing campaigns are a later V1.0.1 milestone; browser/Plus and iOS releases are later work. This documentation does not activate campaigns, analytics, checkout or new domains.
+Static launch-waitlist website at **https://teejay.dev/clarity-website/**. No production framework, tracking, cookies, browser storage, external fonts or payments. The Android app and original Android privacy site are separate.
 
 ## Public routes
 
-- `/clarity-website/`: Android promotion and verified Google Play link, iPhone waitlist link, disabled Chrome/Firefox coming-soon locations.
-- `/clarity-website/iphone/`: iPhone launch-notification form.
-- `/clarity-website/privacy/`: website/waitlist handling and original Android policy link.
-- `/clarity-website/support/`: existing public support contact.
-- Nested missing routes use `404.html` and project-prefixed assets.
+- `/clarity-website/`: one email field and **Join waitlist**; adjacent launch-email consent, planned Android/iOS/browser icons, Privacy and Support.
+- `/clarity-website/iphone/`: preserved iPhone-only launch signup with its existing required consent checkbox.
+- `/clarity-website/privacy/` and `/clarity-website/support/`: information and removal contact for either list; original Android policy preserved.
+- `404.html`: nested missing-page recovery with project-prefixed assets.
 
-Metadata, Open Graph assets and sitemap currently use the inherited custom-domain origin `https://teejay.dev`. This repository deploys independently of the native app and browser extension. A separate product domain is planned; do not change the existing user-site domain or guess a project CNAME before the owner supplies the hostname. See [independent deployment and domain cutover](DEPLOYMENT.md). `.nojekyll` disables Jekyll processing. Project `robots.txt` is not the host-root robots policy.
+There are no root download links, platform choices, screenshots, feature sections, FAQ or pricing. Existing image files are retained, not deleted. Planned platform icons are not distribution links or availability claims. The app’s existing paper `#F4F7FB`, navy `#0A172A`, white surfaces, system font and 10px controls remain authoritative.
 
-## Private waitlist integration
+## Separate waitlists
 
-`assets/config.js` configures the public base **https://clarity-api.tjagent.cc**. It is not a secret. Never put credentials in public source. Private backend source/state, subscriber records, rate-limit salt and logs must remain outside this repository.
+`assets/config.js` contains public URLs only:
 
-The client appends `/v1/waitlist` and explicitly submits JSON:
+| Form | Config base | POST endpoint | Source |
+| --- | --- | --- | --- |
+| Main launch list | `launchWaitlistApiBase` = `https://clarity-api.tjagent.cc/launch` | `/launch/v1/waitlist` | `clarity` |
+| Legacy iPhone list | `waitlistApiBase` = `https://clarity-api.tjagent.cc` | `/v1/waitlist` | `iphone` |
+
+Both deliberately submit exactly four JSON fields:
 
 ```json
-{"email":"you@example.com","source":"iphone","consent":true,"website":""}
+{"email":"you@example.com","source":"clarity","consent":true,"website":""}
 ```
 
-Only HTTP 200 with `{"accepted":true}` confirms acceptance. New and existing addresses receive the same response without an address. SQLite commit precedes acceptance; retrying does not duplicate or extend retention. No confirmation email is sent. The backend permits only the exact owned GitHub/custom origins, validates consent/honeypot/schema, rate-limits requests and stores private records with scheduled 365-day cleanup. Removal is available through the published support contact and private operator CLI. The privacy page describes actual behavior, including delayed cleanup after outages/backlogs.
+The root’s intentional submit accepts its adjacent **“By joining, you agree to launch emails. Privacy.”** statement. The legacy iPhone form still requires its checkbox and uses `source: "iphone"`. Joining either list must not subscribe to the other. Keep the existing legacy endpoint and subscriber database unchanged when deploying the isolated launch backend. Never put private backend source, subscriber records, credentials, logs or database files here.
 
-The form sends no cookies/credentials, rejects redirects, bounds the request/body deadline to 12 seconds, locks duplicate taps, does not save addresses in browser storage and never auto-retries. Native submission stays disabled until JavaScript initializes. Missing config and ambiguous failures never claim a saved signup. Production HTML permits connections only to the actual API; other pages permit no fetch connections.
+Only exact HTTP 200 with `accepted: true` confirms acceptance. The client omits credentials, rejects redirects, bounds headers and body to 12 seconds (also when abort is ignored), locks duplicate submits and the submitted address/legacy consent, and restores fields after failure. No browser-storage signup and no scripted automatic retry. A browser may internally replay a reset transport: backend deduplication remains necessary. Intentional retry uses the same form and does not claim that an uncertain request failed to arrive.
+
+Both native submit buttons start disabled and remain unusable without JavaScript. Missing/invalid config never dispatches or claims acceptance. Static CSP permits the API connection on the two form pages only; other pages permit no fetch connections. There is no inline JS/CSS or external asset dependency.
 
 ## Local preview and tests
 
-From the parent directory run `python3 -m http.server 8080 --bind 127.0.0.1`, then open `http://127.0.0.1:8080/clarity-website/`. This is a layout preview: the production API intentionally denies arbitrary localhost origins.
+From the parent directory:
 
-Playwright is development-only. This repository has its own package and lockfile; no sibling checkout is required:
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+Open `http://127.0.0.1:8080/clarity-website/`. Production API CORS intentionally does not allow arbitrary localhost origins; do not use production submissions as local tests.
+
+The browser suite serves the actual checkout and a task-owned scripted HTTP API. Only that fixture server substitutes loopback config/CSP. It exercises root and legacy forms, payload/endpoint isolation, meaningful failures, duplicate locks, intentional retry, no-JS, keyboard, reduced motion, 320/375/414/768/1440px and enlarged text. Fixture results are not live-backend proof.
 
 ```sh
 npm ci
-npx playwright install chromium
-EVIDENCE_DIR=../clarity-website-evidence npm test
+# Reuse an installed Chrome; do not download browsers unnecessarily.
+CHROMIUM_EXECUTABLE=/usr/bin/google-chrome \
+  EVIDENCE_DIR=../clarity-website-evidence/2026-11-27 npm test
 ```
 
-Optional `PLAYWRIGHT_MODULE` and `CHROMIUM_EXECUTABLE` overrides may reuse an existing package/browser without creating a production dependency.
+Optional `PLAYWRIGHT_MODULE` can point to an existing Playwright package. This task reused `/home/hermes/workspace/clarity-extension/node_modules/playwright`, so no install or browser download was needed. Firefox runs only if an executable is available; absence is reported, not passed. Evidence stays outside this public repository.
 
-The harness starts actual owned HTTP servers for the static site and scripted API fixtures. Only that fixture server substitutes the loopback API config and relaxes the waitlist page's connection policy to its own ephemeral API port. Production files retain the exact HTTPS allowlist. These are UI/HTTP-fixture tests, not live-backend proof. The separately recorded hosted-form journey must prove production integration.
+## Assets and deployment
 
-Checks cover 320/375/414/768/1440 CSS pixels, 200% text, real links, metadata, invalid inputs/consent, in-flight lock, exact payload, success/retry, HTTP/network/CORS/body-timeout failures, disabled extensions, no-JS guidance and keyboard/reduced-motion behavior. Firefox absence is reported, never counted as a pass. JSON results/screenshots stay outside the public source tree.
+The genuine app icon is `assets/icon.png`. Inline monochrome platform marks come from Font Awesome Free brands (CC BY 4.0); upstream attribution/license comments are preserved in the SVGs. Other owned images retain their documented provenance in `ASSET-PROVENANCE.md` but are not displayed on the root.
 
-## Assets and availability
-
-See `ASSET-PROVENANCE.md`. Owned Android UI renders use demo sessions, not fake phone frames or user history. Preserve the locked `tokens.css`/`assets/site.css` system. Do not advertise iPhone/store-extension availability, working cross-device Sync, final subscriptions, fabricated metrics or testimonials. Replace coming-soon controls only with verified signed/store distribution destinations.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for publication/backend gates and domain migration, and [VERIFICATION.md](VERIFICATION.md) for dated local versus historical hosted evidence. This change does not release apps/extensions, enable Sync, operate email campaigns or change domains.

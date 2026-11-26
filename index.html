@@ -6,16 +6,16 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#F4F7FB">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://clarity-api.tjagent.cc; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Clarity — Make room for focus</title>
-<meta name="description" content="Plan weekly or quick focus sessions that block selected apps and websites on Android. iPhone, browser extensions and cross-device Sync are coming soon.">
+<meta name="description" content="Block selected distracting apps and websites. Join the Clarity launch waitlist.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://teejay.dev/clarity-website/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Clarity">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Clarity — Make room for focus">
-<meta property="og:description" content="Plan weekly or quick focus sessions that block selected apps and websites on Android. iPhone, browser extensions and cross-device Sync are coming soon.">
+<meta property="og:description" content="Block selected distracting apps and websites. Join the Clarity launch waitlist.">
 <meta property="og:url" content="https://teejay.dev/clarity-website/">
 <meta property="og:image" content="https://teejay.dev/clarity-website/assets/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,62 +23,47 @@
 <meta property="og:image:alt" content="Clarity. Make room for focus. Android focus planner.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Clarity — Make room for focus">
-<meta name="twitter:description" content="Plan weekly or quick focus sessions that block selected apps and websites on Android. iPhone, browser extensions and cross-device Sync are coming soon.">
+<meta name="twitter:description" content="Block selected distracting apps and websites. Join the Clarity launch waitlist.">
 <meta name="twitter:image" content="https://teejay.dev/clarity-website/assets/og.png">
 <link rel="icon" href="/clarity-website/assets/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="/clarity-website/assets/icon.png">
 <link rel="stylesheet" href="/clarity-website/assets/site.css">
 
+<script src="/clarity-website/assets/config.js" defer></script>
+<script src="/clarity-website/assets/waitlist.js" defer></script>
 </head>
-<body>
+<body class="launch-page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="header container">
-<a class="brand" href="/clarity-website/" aria-label="Clarity home"><img src="/clarity-website/assets/icon.png" width="36" height="36" alt="">Clarity</a>
-<a class="nav-link" href="/clarity-website/#get-clarity">Get Clarity <span aria-hidden="true">↗</span></a>
-</header>
-<main id="main">
-<section class="hero container" aria-labelledby="hero-title">
-<div class="hero-copy">
-<h1 id="hero-title">Make room for focus.</h1>
-<p class="lead">Choose your time. Choose your distractions. Clarity blocks the apps and websites you select, so your next session has a little more space.</p>
-<div class="actions"><a class="button" href="https://play.google.com/store/apps/details?id=com.thom.clarity">Get it on Google Play <span aria-hidden="true">↗</span></a><a class="quiet-link" href="/clarity-website/iphone/">Waiting for iPhone?</a></div>
-<p class="hero-caption">For Android. No account needed.<br>Optional in-app purchases. Website blocking is best-effort.</p>
+<main id="main" class="launch">
+<div class="brand"><img src="/clarity-website/assets/icon.png" width="36" height="36" alt="">Clarity</div>
+<h1>Make room for focus.</h1>
+<p class="lead">Block selected distracting apps and websites.</p>
+<form id="waitlist" class="launch-form" data-waitlist-source="clarity" novalidate aria-label="Clarity launch waitlist">
+<label for="email">Email address</label>
+<div class="join-row">
+<input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required aria-required="true" aria-describedby="email-help join-consent" placeholder="you@example.com">
+<button type="submit" disabled>Join waitlist</button>
 </div>
-<figure class="product-figure"><img src="/clarity-website/assets/weekly-planner.png" width="824" height="1100" fetchpriority="high" alt="Clarity’s weekly planner with named, coloured Deep work, Reading and Study sessions."><figcaption>Your week, with time set aside.</figcaption></figure>
-</section>
-<div class="promise container"><p>Not another thing to keep checking.<br>A plan for when to stop.</p></div>
-<section class="tour container" aria-labelledby="tour-title">
-<div class="tour-copy">
-<h2 id="tour-title">Your session.<br>Your distractions.</h2>
-<div class="feature"><h3>Give your week a rhythm</h3><p>Set recurring sessions with their own days, times, apps and websites. A reading session needn’t block the same things as deep work.</p></div>
-<div class="feature"><h3>Start when you’re ready</h3><p>Use Quick block for a one-off session. Reuse a regular session’s block list, then adjust the copied targets before you start.</p></div>
-<div class="feature"><h3>Take a deliberate break</h3><p>Temporary Unblock pauses blocking for a time you choose and restores editing. Let the window end, or choose Resume blocking to return sooner.</p></div>
-</div>
-<figure class="product-figure"><img src="/clarity-website/assets/session-targets.png" width="824" height="1100" loading="lazy" alt="Clarity’s session editor showing selected apps and a website list with reddit.com and youtube.com."><figcaption>Choose what belongs outside this session.<br>Images are real Android UI renders with demo sessions; the live version may look different.</figcaption></figure>
-</section>
-<section class="availability" id="get-clarity" aria-labelledby="availability-title">
-<div class="container">
-<div class="intro"><h2 id="availability-title">Find your space.</h2><p>Start on Android. More places to focus are on the way.</p></div>
-<ul class="platforms">
-<li class="platform"><div class="platform-name"><h3>Android</h3><p class="status">Available on Google Play</p></div><a class="button" href="https://play.google.com/store/apps/details?id=com.thom.clarity">Google Play <span aria-hidden="true">↗</span></a></li>
-<li class="platform"><div class="platform-name"><h3>iPhone</h3><p class="status">Not available yet · launch notifications</p></div><a class="button secondary" href="/clarity-website/iphone/">iPhone waitlist <span aria-hidden="true">→</span></a></li>
-<li class="platform"><div class="platform-name"><h3>Chrome extension</h3><p class="status" id="chrome-note">Coming soon · not published in the store</p></div><button type="button" disabled aria-describedby="chrome-note">Chrome · coming soon</button></li>
-<li class="platform"><div class="platform-name"><h3>Firefox extension</h3><p class="status" id="firefox-note">Coming soon · not published in the store</p></div><button type="button" disabled aria-describedby="firefox-note">Firefox · coming soon</button></li>
+<p class="helper" id="email-help" hidden></p>
+<div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+<p class="form-note" id="join-consent">By joining, you agree to launch emails. <a href="/clarity-website/privacy/#waitlist">Privacy.</a></p>
+<div class="form-status" id="form-status" role="status" aria-live="polite" aria-atomic="true"></div>
+<noscript><p class="form-note">Enable JavaScript to join the waitlist.</p></noscript>
+</form>
+<div id="planned-platforms" class="planned-platforms">
+<p>Planned for</p>
+<ul>
+<li><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M131.2 61.9c5.3-.5 10.6 .6 15.3 3s8.6 6.2 11.3 10.8c17 29.5 34.2 58.9 51.2 88.4 3.5-1.4 7-2.7 10.5-3.9 31.3-10.9 64.2-16.6 97.4-16.9 1 0 2.1 0 3.2 0 38.1 0 76.2 7 111.6 21.1L483 75.7c1.8-3.2 4.3-6 7.2-8.2s6.2-3.9 9.8-4.8c3.1-.8 6.4-1.1 9.6-.8 4.2 .4 8.3 1.7 11.9 3.8 4 2.4 7.3 5.7 9.7 9.7 2 3.4 3.3 7.2 3.8 11.2s.1 8-1.2 11.7c-.6 1.9-1.4 3.7-2.4 5.5l-49.7 85.8c19.5 12.2 37.6 26.5 53.9 42.8 12.3 12.2 23.5 25.4 33.5 39.5 8.2 11.5 15.6 23.6 22.2 36.2 17.5 33.6 28.6 70.5 32.7 108.1l-608 0c4.1-37.7 15.2-74.5 32.7-108.1 14.5-27.9 33.4-53.5 55.7-75.7 16.5-16.4 34.7-30.9 54.5-43.1l-49.5-85.4c-3.7-6.4-4.7-14.1-2.8-21.2 1.9-7.1 6.4-13.1 12.7-16.8 3.6-2.2 7.7-3.5 11.9-3.8zm67.3 215.8c-12.2-8.1-30.1-2.5-40.1 12.5s-8.2 33.8 3.9 41.9 30.1 2.5 40.1-12.5 8.2-33.8-3.9-41.9zm283.6 12.5c-10-15-27.9-20.6-40.1-12.5s-13.9 26.9-3.9 41.9c10 15 27.9 20.6 40.1 12.5s13.9-26.9 3.9-41.9z"/></svg><span>Android</span></li>
+<li><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M319.1 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7-55.8 .9-115.1 44.5-115.1 133.2 0 26.2 4.8 53.3 14.4 81.2 12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zM262.5 104.5c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg><span>iOS</span></li>
+<li class="browsers"><span class="browser-icons" role="img" aria-label="Chrome, Firefox, Safari and Edge">
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M0 256c0-46.6 12.5-90.4 34.3-128.9L144.1 318.3c21.9 39.2 63.8 65.7 111.9 65.7 14.3 0 27.1-2.3 40.8-6.6L220.5 509.6C95.9 492.3 0 385.3 0 256zm365.1 65.6c12.3-19.2 18.9-42.5 18.9-65.6 0-38.2-16.8-72.5-43.3-96l152.7 0c12 29.6 18.6 62.1 18.6 96 0 141.4-114.6 255.1-256 256L365.1 321.6zM477.8 128L256 128c-62.9 0-113.7 44.1-125.5 102.7L54.2 98.5C101 38.5 174 0 256 0 350.8 0 433.5 51.5 477.8 128zM344 256a88 88 0 1 1 -176 0 88 88 0 1 1 176 0z"/></svg>
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M130.2 127.5l0 0zm351.4 45.4c-10.6-25.5-32.1-53-48.9-61.7 13.7 26.9 21.7 53.9 24.7 74 0 .1 0 .3 .1 .4-27.6-68.8-74.4-96.5-112.6-156.8-15-23.7-10.9-25.2-13.1-24.7l-.1 .1c-46.7 26-75.3 78.4-82.6 122.7-16.6 .9-32.9 5-47.9 12.1-1.4 .6-2.5 1.7-3.1 3s-.9 2.8-.6 4.3c.2 .8 .6 1.6 1.1 2.3s1.2 1.3 1.9 1.7 1.6 .7 2.4 .8 1.7 0 2.5-.3l.5-.2c15.5-7.3 32.4-11.2 49.5-11.3 62.8-.6 97.2 44 107.6 62.3-13-9.2-36.4-18.2-58.8-14.3 87.7 43.9 64.2 194.5-57.4 189.2-59.5-2.6-97.1-51-100.5-90.8 0 0 11.2-41.9 80.6-41.9 7.5 0 28.9-20.9 29.3-27-.1-2-42.5-18.9-59.1-35.2-8.8-8.7-13.1-12.9-16.8-16.1-2-1.7-4.1-3.3-6.3-4.8-5.6-19.5-5.8-40-.7-59.6-25.1 11.4-44.6 29.4-58.7 45.4l-.1 0c-9.7-12.2-9-52.6-8.4-61.1-.1-.5-7.2 3.7-8.2 4.3-8.6 6.1-16.5 12.9-23.8 20.4-16.3 16.6-44.1 50.2-55.5 101.2-4.5 20.4-6.8 44.4-6.8 52.3 0 134.7 109.2 243.9 243.9 243.9 120.6 0 223-87.2 240.4-202.6 11.6-76.7-14.7-131.1-14.7-132z"/></svg>
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M274.7 274.7L237.3 237.3 166 346 274.7 274.7zM256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM411.8 182.8l14.8-6.1c1-.4 2-.6 3.1-.6s2.1 .2 3.1 .6 1.8 1 2.6 1.7 1.3 1.6 1.7 2.6 .6 2 .6 3.1-.2 2.1-.6 3.1-1 1.9-1.7 2.6-1.6 1.3-2.6 1.7L418 197.6c-2 .8-4.2 .8-6.1 0s-3.5-2.4-4.3-4.3-.8-4.2 0-6.1 2.4-3.5 4.3-4.3zM314.4 94l6.1-14.8c.8-2 2.4-3.5 4.3-4.3s4.2-.8 6.1 0 3.5 2.4 4.3 4.3 .8 4.2 0 6.1l-6.1 14.8c-.8 2-2.4 3.5-4.3 4.3s-4.2 .8-6.1 0c-1-.4-1.9-1-2.6-1.7s-1.3-1.6-1.7-2.6-.6-2-.6-3.1 .2-2.1 .6-3.1zM256 60c2.1 0 4.2 .8 5.7 2.3S264 65.9 264 68l0 16c0 2.1-.8 4.2-2.3 5.7s-3.5 2.3-5.7 2.3-4.2-.8-5.7-2.3-2.3-3.5-2.3-5.7l0-16c0-2.1 .8-4.2 2.3-5.7S253.9 60 256 60zM181 74.9c1-.4 2-.6 3.1-.6s2.1 .2 3.1 .6 1.9 1 2.6 1.7 1.3 1.6 1.7 2.6L197.6 94c.4 1 .7 2 .7 3.1s-.2 2.1-.6 3.1-1 1.9-1.7 2.6-1.6 1.4-2.6 1.8-2 .6-3.1 .6-2.1-.2-3.1-.6-1.9-1-2.6-1.8-1.3-1.7-1.7-2.7l-6.1-14.8c-.8-2-.8-4.2 0-6.1s2.4-3.5 4.3-4.3zm-63.6 42.5c1.5-1.5 3.5-2.3 5.7-2.3s4.2 .8 5.7 2.3L140 128.7c1.5 1.5 2.3 3.5 2.3 5.6s-.8 4.1-2.3 5.6c-1.5 1.5-3.5 2.3-5.7 2.3s-4.2-.8-5.7-2.3l-11.3-11.3c-1.5-1.5-2.3-3.5-2.3-5.6s.8-4.1 2.3-5.6l0 0zM60 256c0-2.1 .8-4.2 2.3-5.7S65.9 248 68 248l16 0c2.1 0 4.2 .8 5.7 2.3s2.3 3.5 2.3 5.7-.8 4.2-2.3 5.7-3.5 2.3-5.7 2.3l-16 0c-2.1 0-4.2-.8-5.7-2.3S60 258.1 60 256zm40.2 73.2l-14.8 6.1c-1 .4-2 .6-3.1 .6s-2.1-.2-3.1-.6-1.9-1-2.6-1.7-1.3-1.6-1.7-2.6-.6-2-.6-3.1 .2-2.1 .6-3.1 1-1.9 1.7-2.6 1.6-1.3 2.6-1.7L94 314.4c2-.8 4.2-.8 6.1 0s3.5 2.4 4.3 4.3 .8 4.2 0 6.1-2.4 3.5-4.3 4.3zm4.3-136c-.4 1-1 1.9-1.7 2.6s-1.6 1.3-2.6 1.7-2 .6-3.1 .6-2.1-.2-3.1-.6l-14.8-6.1c-2-.8-3.5-2.4-4.3-4.3s-.8-4.2 0-6.1 2.4-3.5 4.3-4.3 4.2-.8 6.1 0l14.8 6.1c2 .8 3.5 2.4 4.3 4.3s.8 4.2 0 6.1l0 0zM197.6 418l-6.1 14.8c-.4 1-1 1.9-1.7 2.6s-1.6 1.3-2.6 1.7-2 .6-3.1 .6-2.1-.2-3.1-.6-1.9-1-2.6-1.7-1.3-1.6-1.7-2.6-.6-2-.6-3.1 .2-2.1 .6-3.1l6.1-14.8c.4-1 1-1.9 1.7-2.7s1.6-1.4 2.6-1.8 2-.6 3.1-.6 2.1 .2 3.1 .6 1.9 1 2.6 1.8 1.3 1.7 1.7 2.6 .6 2 .6 3.1-.2 2.1-.7 3.1zM264 444c0 2.1-.8 4.2-2.3 5.7s-3.5 2.3-5.7 2.3-4.2-.8-5.7-2.3-2.3-3.5-2.3-5.7l0-16c0-2.1 .8-4.2 2.3-5.7s3.5-2.3 5.7-2.3 4.2 .8 5.7 2.3 2.3 3.5 2.3 5.7l0 16zm67-6.9c-1 .4-2 .6-3.1 .6s-2.1-.2-3.1-.6-1.9-1-2.6-1.7-1.3-1.6-1.7-2.6L314.4 418c-.8-2-.8-4.2 0-6.1s2.4-3.5 4.3-4.3 4.2-.8 6.1 0 3.5 2.4 4.3 4.3l6.1 14.8c.8 2 .8 4.2 0 6.1s-2.4 3.5-4.3 4.3zm63.6-42.5c-1.5 1.5-3.5 2.3-5.7 2.3s-4.2-.8-5.7-2.3L372 383.3c-1.5-1.5-2.3-3.5-2.3-5.6s.8-4.1 2.3-5.6 3.5-2.3 5.7-2.3 4.2 .8 5.7 2.3l11.3 11.3c1.5 1.5 2.3 3.5 2.3 5.6s-.8 4.1-2.3 5.6l0 0zM286.2 286.2L110.3 401.7 225.8 225.8 401.7 110.3 286.2 286.2zM437.1 331c-.8 2-2.4 3.5-4.3 4.3s-4.2 .8-6.1 0l-14.8-6.1c-2-.8-3.5-2.4-4.3-4.3s-.8-4.2 0-6.1c.4-1 1-1.9 1.7-2.6s1.6-1.3 2.6-1.7 2-.6 3.1-.6 2.1 .2 3.1 .6l14.8 6.1c2 .8 3.5 2.4 4.3 4.3s.8 4.2 0 6.1zm6.9-67l-16 0c-2.1 0-4.2-.8-5.7-2.3s-2.3-3.5-2.3-5.7 .8-4.2 2.3-5.7 3.5-2.3 5.7-2.3l16 0c2.1 0 4.2 .8 5.7 2.3s2.3 3.5 2.3 5.7-.8 4.2-2.3 5.7-3.5 2.3-5.7 2.3z"/></svg>
+<svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc. --><path fill="currentColor" d="M120.1 37.4c41-25.2 87.6-38.2 134.9-37.4 168 0 257 123.8 257 219.5-.1 32.7-13 63.9-35.9 87.2-22.9 23.2-54 36.5-86.7 37-75.2 0-91.5-23.1-91.5-32 0-3.8 1.2-6.2 4.8-9.4l1-1.2 .4-1.6c10.5-11.5 15.9-26.2 15.9-41.6 0-78.7-82.2-142.7-184-142.7-37.5-.3-74.5 8.9-107.5 26.9 27-57.5 82.7-97.6 91.3-103.8 .8-.6 .3-.8 .3-.8zm15.6 318.1c-1.4 30 4.6 60 16.4 87.2 13.6 26.4 32.7 51 56.5 69.3-59.5-11.5-111.5-43.9-149.4-89.3-38.1-46.4-59.2-104.3-59.2-164.8 0-51.2 62.4-94.4 136-94.4 36.6-.6 72.4 10.9 101.8 32.7l-3.6 1.2c-51.5 17.6-98.5 90.7-98.5 158.1zM469.8 400l-.7 .1c-11.8 18.8-25.9 35.1-42.2 49.5-30.8 28-68.1 45.5-108.8 49.9-18.6 .3-36.8-3.2-53.8-11.4-25.6-10.3-47.1-30-61.6-53-14.4-23.9-21.1-51.7-19-79.6-.6-20.1 5.4-40.3 15-58.2 13.9 33.1 37.5 61.3 67.6 80.8s65.5 29.5 101.4 28.6c31 .3 62.1-6.7 90.2-20.5l1.9-.9c3.9-2.3 7.7-3.9 11.6 0 4.5 4.9 1.8 9.2-1.2 14-.2 .2-.3 .5-.4 .7z"/></svg>
+</span><span>All major browsers</span></li>
 </ul>
-<p class="future small">Cross-device Sync is coming soon, not available today. Current installations do not share a synced plan.</p>
 </div>
-</section>
-<section class="faq container" aria-labelledby="questions-title">
-<h2 id="questions-title">A few useful things to know.</h2>
-<details><summary>How does blocking work?</summary><p>After you enable Accessibility access, Clarity checks visible apps and supported browser address bars against the targets in your active sessions. Website blocking is best-effort: browser updates and device settings can affect it. It is a focus aid, not an unbreakable lock.</p></details>
-<details><summary>Do I need an account?</summary><p>No. The current Android app keeps its focus sessions in private app storage and does not require an account. The optional iPhone waitlist is separate from the app.</p></details>
-<details><summary>Are charges automatic?</summary><p>No. You can choose no fee, or choose an optional Google Play purchase. Paid options show Google Play’s exact local price before checkout and require you to initiate the purchase. There are no automatic penalty charges.</p></details>
-<details><summary>What about privacy?</summary><p>The <a href="https://teejay.dev/clarity-privacy/">Android privacy policy</a> explains local Accessibility checks, session storage, favicon requests and optional Google Play purchases. Our <a href="/clarity-website/privacy/">website privacy page</a> covers this site and the separate iPhone waitlist.</p></details>
-</section>
+<footer class="launch-footer" aria-label="Website information"><a href="/clarity-website/privacy/">Privacy</a><a href="/clarity-website/support/">Support</a></footer>
 </main>
-<footer class="footer container">
-<p>Clarity · Made by Thomas Nicholson</p>
-<nav aria-label="Footer"><a href="/clarity-website/privacy/">Privacy</a><a href="/clarity-website/support/">Support</a><a href="/clarity-website/#get-clarity">Downloads</a></nav>
-</footer>
 </body>
 </html>

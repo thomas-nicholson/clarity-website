@@ -1,31 +1,52 @@
 # Clarity website verification
 
-## Published website
+## Current local candidate — 27 November 2026
 
-**Live:** https://teejay.dev/clarity-website/ — GitHub Pages, HTTPS enforced, source `main:/` in public `thomas-nicholson/clarity-website`.
+The root is a minimal launch-waitlist page, using Clarity’s genuine icon and inherited app design. It contains one email form, the requested pitch, adjacent launch-email consent, planned Android/iOS and Chrome/Firefox/Safari/Edge marks with “All major browsers”, and Privacy/Support. Download CTAs, screenshots, features, FAQ, pricing, platform choices and download navigation are absent. No source files or retained assets were deleted.
 
-Executable website source: `c5fc3ec1f6afeac9a38dc9c1dc699c73cbc5bd64`. GitHub Pages build/deployment `43077203669` completed successfully for that exact commit. Parent verified all 25 remote source blobs against the local Git tree and all 15 deployed runtime HTML/CSS/JS/image/SEO files byte-for-byte over HTTPS. Later documentation-only recording commits do not change this executable source.
+The general form targets **`https://clarity-api.tjagent.cc/launch/v1/waitlist`**, `source: "clarity"`. The preserved `/iphone/` form targets **`https://clarity-api.tjagent.cc/v1/waitlist`**, `source: "iphone"`, retaining its required checkbox. Both use exactly `email`, `source`, `consent`, `website`. No live endpoint or subscriber data was accessed for this implementation.
 
-A real browser opened the live homepage, verified both exact Google Play links and disabled Chrome/Firefox controls, then clicked the iPhone CTA into the actual hosted form. Two genuine form submissions using one controlled reserved-domain address both showed accepted status. Private database readback verified exactly one durable row, consent/source and 365-day retention, private0700/0600 modes and the installed backend source hash. The controlled entry was specifically removed and absence read back. No address/nonce appeared in scoped service journals; no mail was sent. No real subscriber rows were read or exported for this test.
+### Local qualification
 
-## Local browser qualification
+The maintained Playwright suite exercises the actual static checkout and task-owned HTTP fixtures. Its fixture server alone substitutes loopback config and connection policy; production source retains the HTTPS API allowlist. Browser routing prevents accidental non-loopback requests in the scripted form checks.
 
-**48 checks passed**, Chromium 148.0.7778.96; no uncaught browser JavaScript errors.16 actual screenshot artifacts were retained privately outside public source. Firefox was **not run**: no cached Playwright Firefox executable. Safari/physical-device qualification remains open.
+Command used (existing package/browser, no install or browser download):
 
-- Home/iPhone viewports 320/375/414/768/1440 CSS pixels, plus 375px at 200% root text: no horizontal overflow/clipped tested controls, images loaded, measured primary control/label hit targets at least 44×44px.
-- Privacy/support/404 overflow at 320/375/414/768; internal links, metadata and SEO assets; nested404 home navigation.
-- Correct Play href and real iPhone navigation; genuinely disabled coming-soon extension controls.
-- Required email/consent validation, missing/invalid configuration refuses dispatch, no-JS native submission disabled, keyboard skip link and reduced motion.
-- Owned scripted HTTP fixtures, **not production-backend evidence**: captured exact payload, honeypot, pending/duplicate lock, acceptance/retry,400/429/500/201, malformed/negative JSON, connection/CORS/body-timeout failures, no browser-storage signup or automatic retry.
-- Parent reproduced an editable-email-during-pending defect, then fixed it: email/consent are locked to the submitted request and restored on failure. The full 48-check suite passed after the repair. Finished forms do not validate cleared disabled fields as a new error.
-- Production waitlist CSP allows only the real HTTPS API. Only the local test fixture server substitutes its own loopback transport policy; this is not deployed.
+```sh
+PLAYWRIGHT_MODULE=/home/hermes/workspace/clarity-extension/node_modules/playwright \
+CHROMIUM_EXECUTABLE=/usr/bin/google-chrome \
+EVIDENCE_DIR=/home/hermes/workspace/clarity-website-evidence/2026-11-27 npm test
+```
 
-## Backend and privacy boundaries
+Latest result: **73 checks passed** with Chromium **148.0.7778.96**, no uncaught browser JavaScript errors. **12 recorded layouts and 18 screenshot artifacts**, with screenshot hashes checked. Evidence and reserved-domain fixture payloads are outside public source:
 
-The separate privately operated API passed 18 real HTTP/SQLite tests, including restart durability, deduplication, limits and origin/lookalike checks. Its source/state is not published here. Public form validation does not verify mailbox ownership. Confirmation/launch-mail delivery, campaign operations and real inbox handling were not exercised. Retention cleanup is scheduled/bounded, not guaranteed at an exact second; outages/backlogs can delay removal. Existing Android privacy URLs are preserved.
+`/home/hermes/workspace/clarity-website-evidence/2026-11-27/`
 
-## Design review
+- `home-1440.png`: desktop root; `home-375.png`: mobile root. Other root and iPhone layouts cover 320/375/414/768/1440 CSS pixels and 375px with 200% root text. Requested viewport width is read back, not inferred from PNG dimensions.
+- Real controls/images are present; no horizontal overflow or clipped tested controls; measured primary targets are at least 44×44px. Enlarged button text may wrap rather than clip.
+- Privacy/support/404 have no horizontal overflow at 320/375/414/768; internal links, canonical metadata, SEO assets and nested-404 home navigation are exercised.
+- Both forms: required input validation; unset/insecure config refuses dispatch; precise path/source and four-field payload; pending lock and submitted-email/legacy-consent lock; completed resubmit ignored; storage remains empty.
+- Only HTTP 200 plus boolean `accepted: true` succeeds. HTTP 400/429/500/201, malformed JSON, false/string acceptance, redirects, network/CORS errors and header/body deadlines do not fake success. Fields recover and **Try again** requires intentional action.
+- Both header and body waits are bounded to 12 seconds; the header test also makes abort a no-op to prove the explicit race deadline.
+- The JavaScript dispatches once with no automatic retry. Chromium may internally replay a reset connection; the fixture assertions distinguish transport attempts from script retries. Backend deduplication is still required.
+- No-JavaScript guidance and disabled native submit are checked for both routes; keyboard skip link and reduced motion are checked.
 
-Actual desktop/mobile/tablet/enlarged-text renders were inspected. Clarity's locked system typography/palette, restrained spacing, real owned native Android View renders with demo content, no fake phone/browser chrome, fabricated proof or false store availability. Brand tokens intentionally override generic Hallmark catalog preferences; this is not a claim of passing every generic style gate.
+Firefox was **not run**: no cached executable. Safari, physical devices and assistive-technology acceptance remain unverified. Local fixtures are not proof of the new hosted backend, database isolation or mail delivery.
 
-Evidence is retained privately under the website-and-sync research directory and task-owned screenshot directories. Local fixture results, hosted signup verification, Android blocking, browser-extension blocking and signed/store distribution are distinct acceptance categories. This website publication does not release iPhone, enable cross-device Sync or submit either browser extension.
+### Design review
+
+Actual root desktop/mobile/tablet/enlarged-text screenshots were inspected. One left-aligned composition replaces the former product-tour page; no fake phone/browser chrome, metrics, testimonials, fonts or framework were added. Platform SVGs are Font Awesome Free brand marks with preserved attribution, not emoji or store buttons.
+
+Computed WCAG contrast of the locked palette: body ink/paper **16.62:1**, muted/paper **7.05:1**, white/navy button **17.97:1**, link/paper **4.81:1**, error/paper **7.46:1**, success/paper **6.72:1**; focus/paper **4.82:1** and focus/navy **3.47:1**. Focus appears immediately and input border thickness does not change. Brand/system-font rules intentionally override generic catalog rules. The empty root helper is collapsed until an input error needs it; no blanket claim of passing every generic Hallmark gate is made.
+
+The CSS includes the requested critique stamp. `.hallmark` records Single-focus, the inherited theme and the shortest journey. Planned platform marks are informational, not download claims.
+
+## Publication and backend acceptance remain separate
+
+This candidate is **local, uncommitted and unpublished by this task**. The new launch backend must be independently deployed/verified before publication; then the parent must read back the hosted source and exercise a controlled signup/duplicate/removal with private durability/isolation proof. See `DEPLOYMENT.md`. Existing subscribers must remain unchanged.
+
+## Historical hosted evidence — previous website, not this candidate
+
+The earlier product-tour site was published from executable source `c5fc3ec1f6afeac9a38dc9c1dc699c73cbc5bd64` via GitHub Pages deployment `43077203669`. Its recorded qualification was 48 local browser checks plus a real hosted iPhone signup/duplicate, private one-row readback and targeted QA removal. Its backend had 18 HTTP/SQLite tests. Those records establish the previous legacy integration only: they do **not** qualify this new root page or the isolated general list.
+
+This website work does not release iOS/extensions, enable Sync, verify real inbox delivery, run campaigns or qualify Android/browser blocking.

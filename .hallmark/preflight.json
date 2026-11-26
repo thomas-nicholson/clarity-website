@@ -1,8 +1,13 @@
 {
   "font": "system sans-serif; locked brand",
   "palette": "F4F7FB / 0A172A",
-  "reference": "Clarity browser extension DESIGN.md, Visual system (locked)",
+  "reference": "Clarity Android app/src/main/res/values/colors.xml, existing website tokens.css",
   "framework": "vanilla HTML, CSS, JS",
   "motion": "press feedback only; reduced motion supported",
-  "scope": "new promotional website only"
+  "scope": "Minimal root waitlist with separate legacy iPhone route",
+  "date": "2026-11-27",
+  "radius": "10px",
+  "journey": "Read pitch \u2192 enter email \u2192 intentionally join \u2192 local acceptance or recoverable failure",
+  "preserve": "App palette/system font, existing routes, legacy endpoint/source/consent, subscribers",
+  "remove": "Download CTAs, screenshots, feature tour, FAQ, availability controls and download navigation"
 }

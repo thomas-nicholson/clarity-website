@@ -13,6 +13,8 @@ fs.mkdirSync(out, { recursive: true });
 let mode = 'unset';
 let requests = [];
 const evidence = { evidenceType: 'Real browsers against task-owned scripted local HTTP fixtures, not a production backend', checks: [], layouts: [], screenshots: [], browserErrors: [], fixturePayloads: [], productionBackendVerified: false };
+const runtimePaths = ['index.html', 'iphone/index.html', 'privacy/index.html', 'support/index.html', '404.html', 'tokens.css', 'assets/site.css', 'assets/waitlist.js', 'assets/config.js'];
+evidence.sourceHashes = Object.fromEntries(runtimePaths.map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex')]));
 const check = (name, data = {}) => { evidence.checks.push({ name, passed: true, ...data }); console.log('PASS', name); };
 function listen(server) { return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port))); }
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -32,11 +34,13 @@ const api = http.createServer((req, res) => {
     requests.push({ method: req.method, path: req.url, body });
     if (current === 'network-error') { req.socket.destroy(); return; }
     if (current === 'delayed') await delay(700);
+    if (current === 'headers-timeout') return;
+    if (current === 'redirect') { res.writeHead(302, { Location: '/success/v1/waitlist' }); res.end(); return; }
     if (current === 'body-timeout') { res.writeHead(200, { 'Content-Type': 'application/json' }); res.write('{'); return; }
-    const code = /^http-/.test(current) ? Number(current.slice(5)) : 200;
+    const code = current === 'recoverable' && requests.filter(x => x.path === req.url).length % 2 === 1 ? 500 : /^http-/.test(current) ? Number(current.slice(5)) : 200;
     res.writeHead(code, { 'Content-Type': 'application/json' });
     if (current === 'malformed') res.end('not JSON');
-    else res.end(JSON.stringify({ accepted: current !== 'not-accepted' }));
+    else res.end(JSON.stringify({ accepted: current === 'string-accepted' ? 'true' : current !== 'not-accepted' }));
   });
 });
 let apiPort;
@@ -46,7 +50,8 @@ const site = http.createServer((req, res) => {
   if (pathname === '/clarity-website/assets/config.js') {
     res.writeHead(200, { 'Content-Type': 'text/javascript', 'Cache-Control': 'no-store' });
     const base = mode === 'unset' ? '' : mode === 'invalid-config' ? 'http://untrusted.example.test' : `http://127.0.0.1:${apiPort}/${mode}`;
-    res.end(`window.CLARITY_CONFIG=Object.freeze({waitlistApiBase:${JSON.stringify(base)}});`); return;
+    const launchBase = base ? base + '/launch' : '';
+    res.end(`window.CLARITY_CONFIG=Object.freeze({waitlistApiBase:${JSON.stringify(base)},launchWaitlistApiBase:${JSON.stringify(launchBase)}});`); return;
   }
   if (!pathname.startsWith('/clarity-website/')) { res.writeHead(404); res.end(); return; }
   let file = path.resolve(root, '.' + decodeURIComponent(pathname.slice('/clarity-website'.length)));
@@ -70,7 +75,7 @@ async function capture(page, name) {
 }
 async function fill(page) {
   await page.locator('#email').fill('focus@example.test');
-  await page.locator('#consent').check();
+  if (await page.locator('#consent').count()) await page.locator('#consent').check();
 }
 async function layout(page, width, route, textScale = 1) {
   mode = 'unset';
@@ -106,7 +111,17 @@ async function layout(page, width, route, textScale = 1) {
   const localChrome = process.env.CHROMIUM_EXECUTABLE || (fs.existsSync('/usr/bin/google-chrome') ? '/usr/bin/google-chrome' : undefined);
   browser = await chromium.launch({ executablePath: localChrome, headless: true, args: ['--no-sandbox'] });
   evidence.chromium = browser.version();
-  const page = await browser.newPage();
+  const context = await browser.newContext();
+  await context.route(/^https?:\/\//, route => {
+    const url = new URL(route.request().url());
+    return url.hostname === '127.0.0.1' ? route.continue() : route.abort();
+  });
+  await context.addInitScript(() => {
+    const fetch = window.fetch.bind(window);
+    window.__waitlistFetches = [];
+    window.fetch = (...args) => { window.__waitlistFetches.push(args[0]); return fetch(...args); };
+  });
+  const page = await context.newPage();
   page.on('pageerror', error => evidence.browserErrors.push(error.message));
   // Layouts exercise actual CSS viewports, not just screenshot dimensions.
   for (const width of [320, 375, 414, 768, 1440]) for (const route of [base, base + 'iphone/']) await layout(page, width, route);
@@ -130,6 +145,7 @@ async function layout(page, width, route, textScale = 1) {
     for (const href of await page.locator('a[href]').evaluateAll(a => a.map(x => x.getAttribute('href')))) {
       if (href.startsWith('/clarity-website/')) assert.equal((await page.request.get(new URL(href, base).href)).status(), 200, href);
     }
+    assert.equal(await page.locator('a[href*="get-clarity"]').count(), 0);
     check('route and metadata ' + (suffix || 'home'));
   }
   assert.equal((await page.request.get(base + 'missing/nested/page')).status(), 404);
@@ -138,77 +154,131 @@ async function layout(page, width, route, textScale = 1) {
   assert.equal(page.url(), base);
   check('nested 404 real home navigation');
   for (const asset of ['sitemap.xml', 'robots.txt', '.nojekyll', 'assets/og.png', 'tokens.css']) assert.equal((await page.request.get(base + asset)).status(), 200);
-  const playLinks = await page.locator('a[href*="play.google.com"]').evaluateAll(a => a.map(x => x.href));
-  assert(playLinks.length >= 1 && playLinks.every(x => x === 'https://play.google.com/store/apps/details?id=com.thom.clarity'));
-  assert.equal(await page.getByRole('button', { name: 'Chrome · coming soon', exact: true }).isDisabled(), true);
-  assert.equal(await page.getByRole('button', { name: 'Firefox · coming soon', exact: true }).isDisabled(), true);
-  await page.getByRole('link', { name: 'Waiting for iPhone?', exact: true }).click();
-  assert.equal(page.url(), base + 'iphone/');
-  check('real CTA navigation and disabled extension locations');
-  const countBefore = requests.length;
-  await page.locator('button[type=submit]').click();
-  assert.equal(await page.locator('#email').getAttribute('aria-invalid'), 'true');
-  assert.equal(await page.locator('#consent').getAttribute('aria-invalid'), 'true');
-  await page.locator('#email').fill('invalid-address');
-  await page.locator('#consent').check();
-  await page.locator('button[type=submit]').click();
-  assert.equal(await page.locator('#email').getAttribute('aria-invalid'), 'true');
-  assert.equal(requests.length, countBefore);
-  await fill(page);
-  await page.locator('button[type=submit]').click();
-  await page.getByText('Waitlist not open yet', { exact: true }).waitFor();
-  assert.equal(requests.length, countBefore);
-  await capture(page, 'iphone-unconfigured');
-  check('accessible validation and unset config never dispatch or fake success');
-  mode = 'invalid-config'; await page.reload(); await fill(page); await page.locator('button[type=submit]').click();
-  await page.getByText('Waitlist not open yet', { exact: true }).waitFor(); assert.equal(requests.length, countBefore);
-  check('insecure nonlocal API config fails closed');
-  for (const fixture of ['delayed','success','success']) {
-    mode = fixture; await page.reload(); await fill(page);
-    const before = requests.length;
+  assert.equal(await page.locator('form').count(), 1);
+  assert.equal(await page.getByRole('button', { name: 'Join waitlist', exact: true }).count(), 1);
+  assert.equal(await page.locator('a[href*="play.google.com"],input[type=checkbox],select,details,figure,.hero,.tour,.faq,.header').count(), 0);
+  assert.equal(await page.locator('#planned-platforms svg').count(), 6);
+  assert.match(await page.locator('#planned-platforms').innerText(), /Planned for/);
+  assert.match(await page.locator('#planned-platforms').innerText(), /Android.*iOS.*All major browsers/s);
+  assert.match(await page.locator('#join-consent').innerText(), /By joining, you agree to launch emails\. Privacy\./);
+  assert.equal(await page.locator('main nav').count(), 0);
+  check('minimal root: one email action, consent and planned platform icons; no download or marketing clutter');
+  // Every request remains local: config and CSP substitutions are fixture-only.
+  // Check both maintained flows, including their distinct base, source and consent.
+  const config = {};
+  require('node:vm').runInNewContext(fs.readFileSync(path.join(root, 'assets/config.js'), 'utf8'), { window: config });
+  assert.deepEqual(JSON.parse(JSON.stringify(config.CLARITY_CONFIG)), {
+    waitlistApiBase: 'https://clarity-api.tjagent.cc',
+    launchWaitlistApiBase: 'https://clarity-api.tjagent.cc/launch'
+  });
+  for (const file of ['index.html', 'iphone/index.html']) {
+    const html = fs.readFileSync(path.join(root, file), 'utf8');
+    assert(html.includes("connect-src https://clarity-api.tjagent.cc;"));
+    assert(html.includes("form-action 'none'"));
+    assert(!html.includes('unsafe-inline'));
+  }
+  check('production endpoint isolation and static CSP; no live API called');
+  for (const [route, source] of [[base, 'clarity'], [base + 'iphone/', 'iphone']]) {
+    const legacy = source === 'iphone';
+    mode = 'unset'; await page.goto(route);
+    const countBefore = requests.length;
     await page.locator('button[type=submit]').click();
-    if (fixture === 'delayed') {
-      assert.equal(await page.locator('button[type=submit]').isDisabled(), true);
-      assert.equal(await page.locator('#waitlist').getAttribute('aria-busy'), 'true');
-      assert.equal(await page.locator('#email').isEditable(), false);
-      assert.equal(await page.locator('#consent').isDisabled(), true);
+    assert.equal(await page.locator('#email').getAttribute('aria-invalid'), 'true');
+    assert.equal(await page.evaluate(() => document.activeElement.id), 'email');
+    if (legacy) assert.equal(await page.locator('#consent').getAttribute('aria-invalid'), 'true');
+    await page.locator('#email').fill('invalid-address');
+    if (legacy) await page.locator('#consent').check();
+    await page.locator('button[type=submit]').click();
+    assert.equal(await page.locator('#email').getAttribute('aria-invalid'), 'true');
+    assert.equal(requests.length, countBefore);
+    await fill(page);
+    await page.locator('button[type=submit]').click();
+    await page.locator('#form-status[data-kind=error]').filter({ hasText: 'Waitlist unavailable.' }).waitFor();
+    assert.equal(requests.length, countBefore);
+    check(source + ' accessible validation and unset config never dispatch or fake success');
+    mode = 'invalid-config'; await page.reload(); await fill(page); await page.locator('button[type=submit]').click();
+    await page.locator('#form-status[data-kind=error]').filter({ hasText: 'Waitlist unavailable.' }).waitFor(); assert.equal(requests.length, countBefore);
+    check(source + ' insecure nonlocal API config fails closed');
+    for (const fixture of ['delayed', 'success', 'success']) {
+      mode = fixture; await page.reload(); await fill(page);
+      const before = requests.length;
+      await page.locator('button[type=submit]').click();
+      if (fixture === 'delayed') {
+        assert.equal(await page.locator('button[type=submit]').isDisabled(), true);
+        assert.equal(await page.locator('#waitlist').getAttribute('aria-busy'), 'true');
+        assert.equal(await page.locator('#email').isEditable(), false);
+        if (legacy) assert.equal(await page.locator('#consent').isDisabled(), true);
+        await page.locator('#waitlist').evaluate(el => el.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
+        await capture(page, source + '-submitting');
+      }
+      await page.getByText('You’re on the list', { exact: true }).waitFor();
+      assert.equal(requests.length, before + 1);
+      assert.deepEqual(requests.at(-1).body, { email: 'focus@example.test', source, consent: true, website: '' });
+      assert.equal(requests.at(-1).path, '/' + fixture + (legacy ? '' : '/launch') + '/v1/waitlist');
+      assert.equal(await page.locator('#email').inputValue(), '');
+      assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+      // Completed forms ignore a synthetic resubmit and do not validate cleared fields.
       await page.locator('#waitlist').evaluate(el => el.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })));
-      await capture(page, 'iphone-submitting');
+      assert.equal(await page.locator('#email').getAttribute('aria-invalid'), 'false');
+      assert.equal(requests.length, before + 1);
+      check(source + ' exact fixture acceptance ' + fixture + ' #' + requests.length);
     }
-    await page.getByText('You’re on the list', { exact: true }).waitFor();
-    assert.equal(requests.length, before + 1);
-    assert.deepEqual(requests.at(-1).body, { email: 'focus@example.test', source: 'iphone', consent: true, website: '' });
-    assert.equal(await page.locator('#email').inputValue(), '');
-    assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
-    check('server fixture acceptance ' + fixture + ' #' + requests.length);
-  }
-  await capture(page, 'iphone-success-fixture');
-  for (const fixture of ['http-400','http-429','http-500','http-201','malformed','not-accepted','network-error','cors-denied','body-timeout']) {
-    mode = fixture; await page.reload(); await fill(page);
+    await capture(page, source + '-success-fixture');
+    for (const fixture of ['http-400', 'http-429', 'http-500', 'http-201', 'malformed', 'not-accepted', 'string-accepted', 'redirect', 'network-error', 'cors-denied', 'headers-timeout', 'body-timeout']) {
+      mode = fixture; await page.reload(); await fill(page);
+      const before = requests.length;
+      const started = Date.now();
+      if (fixture === 'headers-timeout') await page.evaluate(() => {
+        window.AbortController = class extends AbortController { abort() {} };
+      });
+      await page.locator('button[type=submit]').click();
+      await page.locator('#form-status[data-kind=error]').waitFor({ timeout: 16000 });
+      if (fixture.endsWith('timeout')) assert(Date.now() - started >= 11500 && Date.now() - started < 15500);
+      assert.equal(await page.locator('button[type=submit]').isDisabled(), false);
+      assert.equal(await page.getByText('You’re on the list', { exact: true }).count(), 0);
+      assert.equal(await page.locator('#email').inputValue(), 'focus@example.test');
+      assert.equal(await page.locator('#email').isEditable(), true);
+      if (legacy) assert.equal(await page.locator('#consent').isDisabled(), false);
+      await delay(150);
+      // Exactly one JS dispatch; CORS may deny preflight. Chromium may internally
+      // replay a connection-reset transport, which is why the service deduplicates.
+      assert.equal(await page.evaluate(() => window.__waitlistFetches.length), 1);
+      if (fixture === 'network-error') assert(requests.length >= before + 1 && requests.length <= before + 2);
+      else if (fixture === 'cors-denied') assert(requests.length === before || requests.length === before + 1); // Cached preflight may allow dispatch, never acceptance.
+      else assert.equal(requests.length, before + 1);
+      assert.equal(await page.evaluate(() => localStorage.length + sessionStorage.length), 0);
+      check(source + ' honest recoverable failure ' + fixture);
+    }
+    await capture(page, source + '-error-fixture');
+    // Same loaded form, explicit Try again, same immutable four-field payload.
+    mode = 'recoverable'; await page.reload(); await fill(page);
+    const beforeRetry = requests.length;
     await page.locator('button[type=submit]').click();
-    await page.locator('#form-status[data-kind=error]').waitFor({ timeout: 16000 });
-    assert.equal(await page.locator('button[type=submit]').isDisabled(), false);
-    assert.equal(await page.getByText('You’re on the list', { exact: true }).count(), 0);
-    assert.equal(await page.locator('#email').inputValue(), 'focus@example.test');
-    assert.equal(await page.locator('#email').isEditable(), true);
-    assert.equal(await page.locator('#consent').isDisabled(), false);
-    check('honest recoverable failure ' + fixture);
+    await page.locator('#form-status[data-kind=error]').waitFor();
+    await page.getByRole('button', { name: 'Try again', exact: true }).click();
+    await page.getByText('You’re on the list', { exact: true }).waitFor();
+    assert.equal(requests.length, beforeRetry + 2);
+    assert.deepEqual(requests.at(-1).body, requests.at(-2).body);
+    check(source + ' explicit failure-to-retry acceptance');
+    mode = 'success'; await page.reload(); await fill(page);
+    await page.locator('#website').evaluate(el => el.value = 'spam.example.test');
+    await page.locator('button[type=submit]').click(); await page.getByText('You’re on the list', { exact: true }).waitFor();
+    assert.equal(requests.at(-1).body.website, 'spam.example.test');
+    check(source + ' honeypot preserved for backend enforcement');
   }
-  await capture(page, 'iphone-error-fixture');
-  mode = 'success'; await page.reload(); await fill(page);
-  await page.locator('#website').evaluate(el => el.value = 'spam.example.test');
-  await page.locator('button[type=submit]').click(); await page.getByText('You’re on the list', { exact: true }).waitFor();
-  assert.equal(requests.at(-1).body.website, 'spam.example.test');
-  check('honeypot preserved for backend enforcement');
   mode = 'unset';
   const noJS = await browser.newContext({ javaScriptEnabled: false });
-  const noPage = await noJS.newPage(); await noPage.goto(base + 'iphone/');
-  assert(await noPage.locator('noscript').innerText());
-  assert((await noPage.locator('#availability-note').textContent()).includes('JavaScript is required'));
-  check('no JavaScript has honest unavailable guidance'); await noJS.close();
+  const noPage = await noJS.newPage();
+  for (const route of [base, base + 'iphone/']) {
+    await noPage.goto(route);
+    assert(await noPage.locator('noscript').innerText());
+    assert.equal(await noPage.locator('button[type=submit]').isDisabled(), true);
+    check('no JavaScript has honest disabled guidance ' + new URL(route).pathname);
+  }
+  await noJS.close();
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base);
-  assert.equal(await page.locator('.button').first().evaluate(el => getComputedStyle(el).transitionDuration), '0s');
+  assert.equal(await page.locator('button[type=submit]').evaluate(el => getComputedStyle(el).transitionDuration), '0s');
   await page.keyboard.press('Tab');
   assert.equal(await page.evaluate(() => document.activeElement.className), 'skip');
   await page.keyboard.press('Enter');
