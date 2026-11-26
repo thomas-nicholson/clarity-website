@@ -41,9 +41,15 @@ Computed WCAG contrast of the locked palette: body ink/paper **16.62:1**, muted/
 
 The CSS includes the requested critique stamp. `.hallmark` records Single-focus, the inherited theme and the shortest journey. Planned platform marks are informational, not download claims.
 
-## Publication and backend acceptance remain separate
+## Hosted qualification — 27 November 2026
 
-This candidate is **local, uncommitted and unpublished by this task**. The new launch backend must be independently deployed/verified before publication; then the parent must read back the hosted source and exercise a controlled signup/duplicate/removal with private durability/isolation proof. See `DEPLOYMENT.md`. Existing subscribers must remain unchanged.
+Published executable commit **`7d89bf201c1270fe83c474002a2071d58c1a7b04`** at `https://teejay.dev/clarity-website/`; GitHub Pages read back that exact built commit. Public HTML, CSS, tokens and JavaScript matched the qualified local bytes. The parent inspected actual hosted desktop and mobile captures.
+
+The isolated launch service is enabled under its own noninteractive account, with loopback-only binding, strict sandboxing, directory0700 and files0600. The installed backend matches tested SHA-256 `648bd43f573d45ce80d760ca8b4849f7f6d98eb69539a06c691e179eb909914c`; all 22 HTTP/SQLite tests passed in the parent session. Exact CORS allow/deny, source mismatch rejection and direct-origin denial passed for both new lists; legacy health and original process remained intact.
+
+Through the actual public form, one controlled reserved-domain address was submitted twice: both requests returned200/accepted:true and only one durable `clarity` record existed. The same controlled address independently joined the Discipline list. Private readback verified source, consent,365-day first-acceptance retention, exact record persistence across service restart, and absence from scoped logs. Only those controlled test rows were then deleted with each service's private CLI and read back absent. Existing iPhone consent was not copied or broadened.
+
+Hosted evidence is outside public source at `/home/hermes/workspace/product-sites-evidence/2026-11-27/`, including `hosted-report.json`, hosted captures, and private controlled-record receipts. This verifies signup storage, not delivery to an inbox: no confirmation/launch sending is implemented or activated.
 
 ## Historical hosted evidence — previous website, not this candidate
 
