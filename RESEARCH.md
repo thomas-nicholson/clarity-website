@@ -51,4 +51,4 @@ Pillow lossless WebP conversion preserves **every decoded RGB pixel** and the co
 
 ## Verification and limits
 
-See [`VERIFICATION.md`](VERIFICATION.md) for the locally exercised form, viewport, enlarged-text, keyboard and image checks. Local HTTP fixtures do not prove a hosted signup, durable provider storage or inbox delivery. This promotional revision adds no tracking, experiment vendor, backend change or broader consent purpose. It is not published as part of this task.
+See [`VERIFICATION.md`](VERIFICATION.md) for the locally exercised form, viewport, enlarged-text, keyboard and image checks, plus separate current public-source and controlled durable-signup readback. Local HTTP fixtures alone do not prove hosted storage or inbox delivery. This published promotional revision adds no tracking, experiment vendor, backend change or broader consent purpose. Mail delivery and measured conversion effects remain outside its acceptance.

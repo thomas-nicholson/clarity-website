@@ -31,4 +31,4 @@ See [`RESEARCH.md`](RESEARCH.md) for the reviewed marketing rationale, feature/s
 
 ## Verification boundary
 
-Page captures, test results and local fixture data stay outside public source. No private inputs, subscriber records, backend source, credentials or logs are published here. Historical hosted qualification in `VERIFICATION.md` belongs to its named previous website revision, not this unpublished promotional revision.
+Page captures, test results and local fixture data stay outside public source. No private inputs, subscriber records, backend source, credentials or logs are published here. `VERIFICATION.md` separates current promotional publication/readback from historical proof belonging to earlier website revisions.

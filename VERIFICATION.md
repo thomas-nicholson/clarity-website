@@ -1,8 +1,8 @@
 # Clarity website verification
 
-## Current promotional candidate — 27 November 2026
+## Published promotional revision — 27 November 2026
 
-**Local, uncommitted and unpublished.** The promotional revision starts from website `d43ba175fd80515cd9635e816d47a2b86015e5fb`. Product-copy review is pinned to Android source `5b800a95209b0fe7f01adf922585c9d367c11cfd`; no app/backend/service files were edited. Earlier hosted evidence below does **not** qualify this new page.
+**Published and read back:** executable commit `eb04d9ecdecf38aaae637fa1ef3964b5ea5f8201`, built by GitHub Pages at `https://teejay.dev/clarity-website/`. The revision starts from website `d43ba175fd80515cd9635e816d47a2b86015e5fb`. Product-copy review is pinned to Android source `5b800a95209b0fe7f01adf922585c9d367c11cfd`; no app/backend/service files were edited. Current hosted proof is recorded below; earlier hosted evidence remains historical.
 
 The root now contains a benefit-led copy/form + real-planner hero, per-session-target and active-block previews, a small ungated focus-plan example, two launch/signup answers and a closing link to the same form. The existing app palette/system type and all six planned-platform marks are retained. There are no download promises, fabricated reviews/counts/scarcity, duplicate forms, trackers or fake device/browser frames. Research and claim/image qualifications are in [`RESEARCH.md`](RESEARCH.md).
 
@@ -10,7 +10,7 @@ The root now contains a benefit-led copy/form + real-planner hero, per-session-t
 
 - Main form remains `#waitlist`, `data-waitlist-source="clarity"`, targeting **`https://clarity-api.tjagent.cc/launch/v1/waitlist`**.
 - The `/iphone/` form still targets **`https://clarity-api.tjagent.cc/v1/waitlist`**, `source: "iphone"`, with its required consent checkbox.
-- Both submit exactly `email`, `source`, `consent`, `website`. Main adjacent consent/privacy text is unchanged. No live API submission was made for this revision.
+- Both submit exactly `email`, `source`, `consent`, `website`. Main adjacent consent/privacy text is unchanged. Controlled live submission for this revision is recorded below; no unrelated subscriber was inspected.
 - `assets/waitlist.js`, `assets/config.js`, `/iphone/`, `/privacy/`, `/support/`, `404.html`, original PNG previews, app icon and OG image are **byte-identical to the base**. Existing privacy/retention/removal terms are unchanged. No files were deleted.
 
 ### Executed local qualification
@@ -54,7 +54,15 @@ The Hallmark review checked hierarchy, restraint, honest/source-supported copy, 
 
 ### Open boundaries
 
-Firefox was **not run**: no cached executable. Safari, physical-device and assistive-technology acceptance are not established by these local tests. No conversion uplift, latest native UI, app release, browser-store availability/parity, durable hosted signup, inbox delivery or email campaign is claimed. No commit, push, public submission or deployment was performed.
+Firefox was **not run**: no cached executable. Safari, physical-device and assistive-technology acceptance are not established by these local tests. No conversion uplift, latest native UI, app release, browser-store availability/parity, inbox delivery or email campaign is claimed.
+
+### Current hosted qualification
+
+The parent read back the exact built commit and public HTML, CSS, tokens, JavaScript, icon and all three preview images; each matched qualified local bytes. Actual public desktop/mobile captures show the complete promotional story with all images painted and no runtime browser errors.
+
+The actual root form accepted one controlled reserved-domain address twice with HTTP200/accepted:true. Private readback found exactly one `clarity` row, correct source/consent and365-day first-acceptance retention, independently from the same controlled address in the Discipline list. Only those QA rows were deleted through the matching private CLI and read back absent. The legacy list had no controlled enrollment. No real subscriber was exported, removed or broadened to another purpose.
+
+Evidence: `/home/hermes/workspace/product-marketing-evidence/hosted-2026-11-27/hosted-report.json`, actual hosted captures and controlled-record saved/removed receipts. Backend executable bytes remain unchanged from its separately qualified installation. This proves signup storage, not confirmation or launch-mail delivery.
 
 ## Historical hosted qualification — previous minimal page, 27 November 2026
 
