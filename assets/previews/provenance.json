@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "kind": "earlier-robolectric-native-android-ui-preview",
+  "captureDate": "2026-11-04",
+  "conversionDate": "2026-11-27",
+  "producer": "com.thom.clarity.MarketingCaptureTest.realMarketingSurfacesRenderWithSafeDemoData",
+  "sdk": 36,
+  "physicalDeviceCapture": false,
+  "latestReleaseClaim": false,
+  "conversion": "Pillow WebP lossless=True, method=6, original 824x1100 dimensions, decoded RGB pixel equality verified",
+  "assets": [
+    {
+      "file": "weekly-planner.webp",
+      "original": "website assets/weekly-planner.png; identical to app play-assets/marketing/raw/weekly-planner.png",
+      "originalSha256": "7b557c2257a41e6d4cbc19fc9a08c252184d11c52d3f33a6489632ace1401d76",
+      "sha256": "09cfbe5daa0c9b1110d1729735728188b30d5c5f82f3e75511a333fcc15336f9",
+      "width": 824,
+      "height": 1100,
+      "originalBytes": 60516,
+      "bytes": 23240,
+      "rgbPixelsIdentical": true,
+      "qualification": "Real horizontally scrolled planner viewport; partial next day; earlier QUICK toolbar, not current UNBLOCK actions. Fictional demo sessions."
+    },
+    {
+      "file": "session-targets.webp",
+      "original": "website assets/session-targets.png; identical to app play-assets/marketing/raw/session-targets.png",
+      "originalSha256": "21f3e8e27010cd10ae53828bf33eef4b6ba59ffa53acceb3b3c7be5efb4a409b",
+      "sha256": "9a4e7e87624359fea829f7f79abb7f2ad87f52524e527d60a657b723da53a9ff",
+      "width": 824,
+      "height": 1100,
+      "originalBytes": 67267,
+      "bytes": 21892,
+      "rgbPixelsIdentical": true,
+      "qualification": "Inactive editable session, scrolled to targets. Apps heading partly above viewport. Does not demonstrate deleting blocks in an active session."
+    },
+    {
+      "file": "active-block.webp",
+      "original": "app play-assets/marketing/raw/active-block.png",
+      "originalSha256": "bd271d5804101a72c845a5a1bad199eb8deacd2fd604295f3930993263a79580",
+      "sha256": "1a6a55c43b4a9fa5cdea95256e4313af92e4235371dbe23711bd4a082f463678",
+      "width": 824,
+      "height": 1100,
+      "originalBytes": 67700,
+      "bytes": 16468,
+      "rgbPixelsIdentical": true,
+      "qualification": "Production PopupActivity layout with moon, Blocked by Clarity and Back. Gradient is real app UI; no added session name, countdown or device frame."
+    }
+  ]
+}

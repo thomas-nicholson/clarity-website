@@ -1,9 +1,10 @@
-/* Hallmark · macrostructure: Single-focus · genre: modern-minimal · theme: Clarity locked app
- * tone: calm, functional · anchor hue: navy · nav: none · footer: compact inline
- * enrichment: genuine app icon only · motion: press only
- * Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4
- * Brand exceptions: existing exact hex palette, system sans and 10px radius are authoritative.
- * Shortest journey: read one line → enter email → intentionally join → local result. */
+/* Hallmark · macrostructure: Product-led diptych · genre: modern-minimal · theme: Clarity locked app
+ * tone: calm, specific · anchor hue: navy · nav: quiet product header · footer: closing invitation + inline
+ * enrichment: genuine earlier Android UI previews · motion: press only
+ * Hallmark · pre-emit critique: P5 H5 E4 S5 R4 V4
+ * Brand exceptions: exact app hex palette, system sans and 10px controls are authoritative.
+ * Shortest journey: understand scheduled blocking → enter email → intentional launch notification → local result.
+ * Optional reading: genuine mechanism previews and an ungated focus plan; one maintained signup. */
 @import url('../tokens.css');
 * { box-sizing: border-box; }
 html, body { overflow-x: clip; }
@@ -84,6 +85,59 @@ input:disabled { color: var(--color-muted); background: var(--color-paper); curs
 .form-status strong { display: block; font-size: var(--text-base); }
 [hidden] { display: none !important; }
 .honeypot { position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: clip; }
+/* Promotional homepage. Existing document and legacy-form compositions stay intact. */
+.product-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-lg); padding-block: var(--space-lg); }
+.product-header .quiet-link { gap: var(--space-xs); color: var(--color-muted); font-size: var(--text-sm); white-space: nowrap; }
+.hero { display: grid; align-items: center; gap: var(--space-2xl); padding-block: var(--space-xl) var(--space-3xl); }
+.hero-copy { min-width: 0; }
+.hero h1 { font-size: var(--text-hero); line-height: 1.12; font-weight: 750; }
+.hero .lead { margin-top: var(--space-lg); max-width: 40ch; }
+.hero .launch-form { max-width: 35rem; scroll-margin-block: var(--space-xl); }
+.launch-offer { color: var(--color-ink); font-weight: 600; margin-bottom: var(--space-md); }
+.hero .planned-platforms { margin-top: var(--space-xl); }
+.hero .planned-platforms ul { gap: var(--space-sm) var(--space-lg); }
+.hero .planned-platforms .browsers { flex-wrap: wrap; }
+.product-preview { margin: 0; width: 100%; max-width: 25rem; justify-self: center; min-width: 0; }
+.product-preview img { width: 100%; height: auto; border: var(--rule-thin) solid var(--color-rule); }
+.product-preview figcaption { font-size: var(--text-sm); line-height: 1.5; color: var(--color-muted); margin-top: var(--space-sm); }
+.benefit { display: grid; gap: var(--space-xl); align-items: center; padding-block: var(--space-3xl); border-top: var(--rule-thin) solid var(--color-rule); }
+.benefit-copy { min-width: 0; }
+.benefit-copy h2 { max-width: 20ch; }
+.benefit-copy p { color: var(--color-muted); max-width: 46ch; margin-top: var(--space-lg); }
+.break-copy { margin-top: var(--space-xl); }
+.break-copy h3 { font-size: var(--text-lead); line-height: 1.4; letter-spacing: -.015em; margin: 0; font-weight: 700; }
+.break-copy p { margin-top: var(--space-xs); }
+.block-preview { max-width: 21rem; }
+.focus-plan { background: var(--color-navy); color: var(--color-surface); padding-block: var(--space-3xl); }
+.plan-layout { display: grid; gap: var(--space-xl); }
+.focus-plan h2 { max-width: 17ch; }
+.focus-plan p { color: var(--color-dark-muted); margin-top: var(--space-lg); max-width: 44ch; }
+.plan-example blockquote { margin: 0; font-size: var(--text-plan); line-height: 1.5; font-weight: 600; letter-spacing: -.02em; max-width: 30ch; }
+.plan-example p { font-size: var(--text-sm); max-width: 46ch; }
+.plan-example span { color: var(--color-surface); }
+.launch-answers { display: grid; gap: var(--space-xl); padding-block: var(--space-3xl); }
+.launch-answers h2 { font-size: var(--text-lead); letter-spacing: -.015em; line-height: 1.4; }
+.launch-answers p { margin-top: var(--space-sm); color: var(--color-muted); max-width: 52ch; }
+.closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: 0 var(--space-3xl); }
+.closing h2 { font-size: var(--text-heading); }
+.closing .quiet-link { color: var(--color-navy); font-weight: 650; gap: var(--space-sm); }
+@media (min-width: 48rem) {
+ .hero { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--space-2xl); }
+ .hero .join-row { grid-template-columns: minmax(0, 1fr); }
+ .planner-preview { justify-self: end; }
+ .benefit { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--space-3xl); }
+ .benefit-targets .benefit-copy { grid-column: 2; grid-row: 1; }
+ .targets-preview { grid-column: 1; grid-row: 1; justify-self: start; }
+ .benefit-commitment { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+ .benefit-commitment .product-preview { justify-self: end; }
+ .plan-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); align-items: center; }
+ .launch-answers { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3xl); }
+}
+@media (min-width: 64rem) {
+ .hero { gap: var(--space-3xl); padding-block: var(--space-xl) var(--space-4xl); }
+ .hero .join-row { grid-template-columns: minmax(0, 1fr) auto; }
+ .benefit { padding-block: var(--space-4xl); }
+}
 @media (hover: hover) and (pointer: fine) {
  a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
  .button:hover, button:hover:not(:disabled) { background: var(--color-deep); color: var(--color-surface); }

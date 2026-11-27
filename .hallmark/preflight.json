@@ -1,13 +1,14 @@
 {
-  "font": "system sans-serif; locked brand",
-  "palette": "F4F7FB / 0A172A",
-  "reference": "Clarity Android app/src/main/res/values/colors.xml, existing website tokens.css",
+  "font": "system sans-serif; locked Android app identity",
+  "palette": "F4F7FB / 0A172A / white surfaces / 0F172A ink",
+  "reference": "Clarity Android colours, controls, icon and earlier genuine UI previews; existing website tokens.css",
   "framework": "vanilla HTML, CSS, JS",
   "motion": "press feedback only; reduced motion supported",
-  "scope": "Minimal root waitlist with separate legacy iPhone route",
+  "scope": "Promotional root with one preserved launch form and untouched legacy iPhone route",
   "date": "2026-11-27",
   "radius": "10px",
-  "journey": "Read pitch \u2192 enter email \u2192 intentionally join \u2192 local acceptance or recoverable failure",
-  "preserve": "App palette/system font, existing routes, legacy endpoint/source/consent, subscribers",
-  "remove": "Download CTAs, screenshots, feature tour, FAQ, availability controls and download navigation"
+  "journey": "Understand scheduled blocking → enter email → intentional launch notification signup → local acceptance or recoverable failure",
+  "preserve": "App identity, one maintained root form, all routes, legacy endpoint/source/consent, privacy and retention policy",
+  "introduce": "Genuine earlier Android UI previews, benefit-led mechanism story, ungated focus-plan example, concise availability/email answers",
+  "exclude": "Download claims, duplicate forms, pricing fixtures, false scarcity/social proof, tracking, fake phone/browser chrome"
 }

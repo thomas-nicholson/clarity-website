@@ -4,12 +4,14 @@ Static launch-waitlist website at **https://teejay.dev/clarity-website/**. No pr
 
 ## Public routes
 
-- `/clarity-website/`: one email field and **Join waitlist**; adjacent launch-email consent, planned Android/iOS/browser icons, Privacy and Support.
+- `/clarity-website/`: promotional homepage with genuine Android UI previews, concrete scheduled-blocking benefits and one **Notify me at launch** form; adjacent launch-email consent, planned Android/iOS/browser icons, Privacy and Support.
 - `/clarity-website/iphone/`: preserved iPhone-only launch signup with its existing required consent checkbox.
 - `/clarity-website/privacy/` and `/clarity-website/support/`: information and removal contact for either list; original Android policy preserved.
 - `404.html`: nested missing-page recovery with project-prefixed assets.
 
-There are no root download links, platform choices, screenshots, feature sections, FAQ or pricing. Existing image files are retained, not deleted. Planned platform icons are not distribution links or availability claims. The app’s existing paper `#F4F7FB`, navy `#0A172A`, white surfaces, system font and 10px controls remain authoritative.
+The homepage leads with the weekly planner, explains per-session block lists and deliberate breaks, offers an ungated focus-plan example, and answers two launch/signup questions. The closing invitation returns to the one maintained form. There are no root downloads, platform pickers, duplicate forms, pricing fixtures, fabricated testimonials/scarcity or tracking. Planned platform marks are not distribution links or feature-parity promises. The app’s paper `#F4F7FB`, navy `#0A172A`, white surfaces, system font and 10px controls remain authoritative. No files were deleted.
+
+[`RESEARCH.md`](RESEARCH.md) records five reviewed marketing sources, the implementation hypotheses, feature/source mappings and image limitations. This is research-informed design, not a measured conversion uplift.
 
 ## Separate waitlists
 
@@ -48,13 +50,13 @@ The browser suite serves the actual checkout and a task-owned scripted HTTP API.
 npm ci
 # Reuse an installed Chrome; do not download browsers unnecessarily.
 CHROMIUM_EXECUTABLE=/usr/bin/google-chrome \
-  EVIDENCE_DIR=../clarity-website-evidence/2026-11-27 npm test
+  EVIDENCE_DIR=../clarity-website-evidence/2026-11-27-promotional/final npm test
 ```
 
 Optional `PLAYWRIGHT_MODULE` can point to an existing Playwright package. This task reused `/home/hermes/workspace/clarity-extension/node_modules/playwright`, so no install or browser download was needed. Firefox runs only if an executable is available; absence is reported, not passed. Evidence stays outside this public repository.
 
 ## Assets and deployment
 
-The genuine app icon is `assets/icon.png`. Inline monochrome platform marks come from Font Awesome Free brands (CC BY 4.0); upstream attribution/license comments are preserved in the SVGs. Other owned images retain their documented provenance in `ASSET-PROVENANCE.md` but are not displayed on the root.
+The unchanged app icon is `assets/icon.png`. Inline monochrome platform marks come from Font Awesome Free brands (CC BY 4.0); upstream attribution/license comments are preserved. The three `assets/previews/*.webp` images are losslessly optimized earlier Android UI previews, rendered by real production layouts with Robolectric native graphics on 4 November 2026. They are not device captures or the latest release. Original pixels and aspect ratios are preserved; visible captions disclose their preview status. See [`ASSET-PROVENANCE.md`](ASSET-PROVENANCE.md) and [`assets/previews/provenance.json`](assets/previews/provenance.json).
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for publication/backend gates and domain migration, and [VERIFICATION.md](VERIFICATION.md) for dated local versus historical hosted evidence. This change does not release apps/extensions, enable Sync, operate email campaigns or change domains.
+See [DEPLOYMENT.md](DEPLOYMENT.md) for publication/backend gates and domain migration, and [VERIFICATION.md](VERIFICATION.md) for dated local versus historical hosted evidence. This promotional revision remains local and uncommitted until separately approved for publication. It does not release apps/extensions, enable Sync, operate email campaigns, alter the API or change domains.

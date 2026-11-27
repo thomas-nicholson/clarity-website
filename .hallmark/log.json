@@ -1,6 +1,19 @@
 [
   {
     "date": "2026-11-27",
+    "macrostructure": "Product-led diptych",
+    "theme": "Clarity locked app",
+    "enrichment": "three genuine earlier Android UI previews, lossless WebP",
+    "nav": "quiet product header",
+    "footer": "closing invitation + inline information links",
+    "brief": "Research-informed promotional homepage; one unchanged launch notification flow",
+    "brand_override": "Existing app palette, system font and controls override catalog rotation",
+    "composition": "copy/form + planner; two mechanism-led screenshot modules; ungated focus plan; two concise answers; return link",
+    "critique": { "philosophy": 5, "hierarchy": 5, "execution": 4, "specificity": 5, "restraint": 4, "variety": 4 },
+    "verification": "Local browser and screenshot evidence; see VERIFICATION.md. No hosted acceptance claimed."
+  },
+  {
+    "date": "2026-11-27",
     "macrostructure": "Single-focus",
     "theme": "Clarity locked app",
     "enrichment": "genuine app icon only",

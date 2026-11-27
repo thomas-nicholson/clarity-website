@@ -13,7 +13,7 @@ fs.mkdirSync(out, { recursive: true });
 let mode = 'unset';
 let requests = [];
 const evidence = { evidenceType: 'Real browsers against task-owned scripted local HTTP fixtures, not a production backend', checks: [], layouts: [], screenshots: [], browserErrors: [], fixturePayloads: [], productionBackendVerified: false };
-const runtimePaths = ['index.html', 'iphone/index.html', 'privacy/index.html', 'support/index.html', '404.html', 'tokens.css', 'assets/site.css', 'assets/waitlist.js', 'assets/config.js'];
+const runtimePaths = ['index.html', 'iphone/index.html', 'privacy/index.html', 'support/index.html', '404.html', 'tokens.css', 'assets/site.css', 'assets/waitlist.js', 'assets/config.js', 'assets/previews/weekly-planner.webp', 'assets/previews/session-targets.webp', 'assets/previews/active-block.webp'];
 evidence.sourceHashes = Object.fromEntries(runtimePaths.map(file => [file, crypto.createHash('sha256').update(fs.readFileSync(path.join(root, file))).digest('hex')]));
 const check = (name, data = {}) => { evidence.checks.push({ name, passed: true, ...data }); console.log('PASS', name); };
 function listen(server) { return new Promise(resolve => server.listen(0, '127.0.0.1', () => resolve(server.address().port))); }
@@ -44,7 +44,7 @@ const api = http.createServer((req, res) => {
   });
 });
 let apiPort;
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' };
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.xml': 'application/xml', '.txt': 'text/plain', '.json': 'application/json' };
 const site = http.createServer((req, res) => {
   const pathname = new URL(req.url, 'http://127.0.0.1').pathname;
   if (pathname === '/clarity-website/assets/config.js') {
@@ -69,6 +69,19 @@ const site = http.createServer((req, res) => {
   res.end(content);
 });
 async function capture(page, name) {
+  // Complete requests are not proof that an offscreen lazy image has painted.
+  // Exercise the real scrolling journey, decode, then restore the evidence view.
+  await page.evaluate(async () => {
+    const position = { x: scrollX, y: scrollY };
+    for (const image of document.images) {
+      image.loading = 'eager';
+      await image.decode();
+      image.scrollIntoView({ block: 'center' });
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    }
+    scrollTo(position.x, position.y);
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  });
   const file = path.join(out, name + '.png');
   await page.screenshot({ path: file, fullPage: true, timeout: 20000 });
   evidence.screenshots.push({ file: path.basename(file), sha256: crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex') });
@@ -90,13 +103,17 @@ async function layout(page, width, route, textScale = 1) {
     return { width: innerWidth, scrollWidth: document.documentElement.scrollWidth,
       clipped: [...document.querySelectorAll('h1,h2,h3,input,.button,button')].filter(el => el.getClientRects().length && !el.closest('[aria-hidden="true"]') && (el.getBoundingClientRect().right > innerWidth + 1 || el.getBoundingClientRect().left < -1)).map(el => el.textContent.slice(0, 60)),
       smallTargets: targets.filter(el => el.getBoundingClientRect().height < 43.9 || el.getBoundingClientRect().width < 43.9).map(el => el.textContent.slice(0, 60)),
-      imagesLoaded: [...document.images].every(img => img.complete && img.naturalWidth > 0) };
+      imagesLoaded: [...document.images].every(img => img.complete && img.naturalWidth > 0),
+      previews: [...document.querySelectorAll('.product-preview img')].map(img => ({ src: img.getAttribute('src'), width: img.clientWidth, height: img.clientHeight, naturalWidth: img.naturalWidth, naturalHeight: img.naturalHeight, ratioError: Math.abs((img.clientWidth / img.clientHeight) - (img.naturalWidth / img.naturalHeight)) })),
+      wrappedActions: [...document.querySelectorAll('button,.quiet-link,.footer a')].filter(el => el.getClientRects().length && el.clientHeight > parseFloat(getComputedStyle(el).lineHeight) * 2 + 4).map(el => el.textContent.trim()) };
   });
   assert.equal(result.width, width);
   assert(result.scrollWidth <= width, JSON.stringify(result));
   assert.deepEqual(result.clipped, [], JSON.stringify(result));
   assert.deepEqual(result.smallTargets, [], JSON.stringify(result));
   assert(result.imagesLoaded);
+  for (const image of result.previews) assert(image.ratioError < .01, JSON.stringify(image));
+  if (textScale === 1) assert.deepEqual(result.wrappedActions, [], JSON.stringify(result));
   const name = `${route.endsWith('iphone/') ? 'iphone' : 'home'}-${width}${textScale > 1 ? '-text200' : ''}`;
   evidence.layouts.push({ route: new URL(route).pathname, requestedWidth: width, textScale, ...result });
   await capture(page, name);
@@ -155,14 +172,56 @@ async function layout(page, width, route, textScale = 1) {
   check('nested 404 real home navigation');
   for (const asset of ['sitemap.xml', 'robots.txt', '.nojekyll', 'assets/og.png', 'tokens.css']) assert.equal((await page.request.get(base + asset)).status(), 200);
   assert.equal(await page.locator('form').count(), 1);
-  assert.equal(await page.getByRole('button', { name: 'Join waitlist', exact: true }).count(), 1);
-  assert.equal(await page.locator('a[href*="play.google.com"],input[type=checkbox],select,details,figure,.hero,.tour,.faq,.header').count(), 0);
+  assert.equal(await page.getByRole('button', { name: 'Notify me at launch', exact: true }).count(), 1);
+  assert.equal(await page.locator('a[href*="play.google.com"],input[type=checkbox],select,details,.phone-frame,.browser-frame').count(), 0);
+  assert.equal(await page.locator('figure.product-preview').count(), 3);
+  assert.equal(await page.locator('#focus-plan blockquote').count(), 1);
+  assert.match(await page.locator('#focus-plan').innerText(), /At 9 am, I’ll write for 45 minutes/);
+  assert.match(await page.locator('#launch-offer').innerText(), /Free to join/);
+  assert.match(await page.locator('h1').innerText(), /Stop scrolling\.\s+Start what matters\./);
   assert.equal(await page.locator('#planned-platforms svg').count(), 6);
   assert.match(await page.locator('#planned-platforms').innerText(), /Planned for/);
   assert.match(await page.locator('#planned-platforms').innerText(), /Android.*iOS.*All major browsers/s);
   assert.match(await page.locator('#join-consent').innerText(), /By joining, you agree to launch emails\. Privacy\./);
   assert.equal(await page.locator('main nav').count(), 0);
-  check('minimal root: one email action, consent and planned platform icons; no download or marketing clutter');
+  check('promotional root: one notification form, genuine previews, useful focus plan and planned-platform disclosure');
+  const previews = await page.locator('figure.product-preview').evaluateAll(figures => figures.map(figure => ({
+    src: figure.querySelector('img').getAttribute('src'), caption: figure.querySelector('figcaption').textContent,
+    width: figure.querySelector('img').naturalWidth, height: figure.querySelector('img').naturalHeight,
+    objectFit: getComputedStyle(figure.querySelector('img')).objectFit,
+  })));
+  assert.equal(previews.length, 3);
+  for (const preview of previews) {
+    assert.equal(preview.width, 824); assert.equal(preview.height, 1100);
+    assert.equal(preview.objectFit, 'fill'); // natural aspect, no object-fit cover/cropping
+    assert.match(preview.caption, /Android UI preview/);
+    assert.match(preview.caption, /Design may change/);
+    assert.match(preview.src, /^\/clarity-website\/assets\/previews\/[a-z-]+\.webp$/);
+  }
+  assert.equal(await page.locator('script').count(), 2); // unchanged first-party form scripts only
+  check('genuine preview dimensions, captions, uncropped images and unchanged script surface');
+  const returnLink = page.getByRole('link', { name: 'Notify me at launch', exact: false });
+  await returnLink.focus();
+  await page.keyboard.press('Enter');
+  assert(page.url().endsWith('#waitlist'));
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'waitlist');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'email');
+  assert.equal(await page.locator('#email').evaluate(el => getComputedStyle(el).outlineStyle), 'solid');
+  assert.equal(await page.locator('#email').evaluate(el => getComputedStyle(el).outlineWidth), '3px');
+  await capture(page, 'home-keyboard-return');
+  check('closing invitation returns keyboard focus to the one form and its email field');
+  mode = 'success'; await page.goto(base);
+  await page.locator('#email').focus();
+  await page.keyboard.type('focus@example.test');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.type), 'submit');
+  const beforeKeyboard = requests.length;
+  await page.keyboard.press('Enter');
+  await page.getByText('You’re on the list', { exact: true }).waitFor();
+  assert.equal(requests.length, beforeKeyboard + 1);
+  assert.deepEqual(requests.at(-1).body, { email: 'focus@example.test', source: 'clarity', consent: true, website: '' });
+  check('primary launch notification button accepts one intentional keyboard submission');
   // Every request remains local: config and CSP substitutions are fixture-only.
   // Check both maintained flows, including their distinct base, source and consent.
   const config = {};
