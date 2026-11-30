@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#F4F7FB">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Clarity — Browser extension privacy</title>
+<meta name="description" content="How the Clarity desktop browser extension handles local settings, website access, temporary tab addresses, exports and optional support emails.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://teejay.dev/clarity-website/browser-extension/privacy/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Clarity">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="Clarity — Browser extension privacy">
+<meta property="og:description" content="How the Clarity desktop browser extension handles local settings, website access, temporary tab addresses, exports and optional support emails.">
+<meta property="og:url" content="https://teejay.dev/clarity-website/browser-extension/privacy/">
+<meta property="og:image" content="https://teejay.dev/clarity-website/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Clarity. Make room for focus. Android focus planner.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Clarity — Browser extension privacy">
+<meta name="twitter:description" content="How the Clarity desktop browser extension handles local settings, website access, temporary tab addresses, exports and optional support emails.">
+<meta name="twitter:image" content="https://teejay.dev/clarity-website/assets/og.png">
+<link rel="icon" href="/clarity-website/assets/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="/clarity-website/assets/icon.png">
+<link rel="stylesheet" href="/clarity-website/assets/site.css">
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header container">
+<a class="brand" href="/clarity-website/" aria-label="Clarity home"><img src="/clarity-website/assets/icon.png" width="36" height="36" alt="">Clarity</a>
+</header>
+<main id="main" class="document container">
+<h1>Browser extension privacy.</h1>
+<p class="lead">Clarity 0.2.0 is a local-only desktop browser focus tool. Your focus settings and the addresses used for blocking stay on your device.</p>
+<p>Effective date: <time datetime="2026-11-30">30 November 2026</time>. This policy covers the browser extension, not the Android app or this website’s waitlists.</p>
+<h2>Settings stored on your device</h2>
+<p>Clarity stores your session names, colours, chosen website hostnames, weekly schedules, quick-session deadlines, Temporary Unblock deadline and setup status in your browser profile’s local extension storage. No account is required.</p>
+<h2>Website access and temporary tab addresses</h2>
+<p>You can optionally grant access to HTTP and HTTPS websites. Clarity checks top-level tab addresses to block your chosen websites during focus sessions and return blocked tabs when they become available.</p>
+<p>Clarity temporarily keeps at most one original address per tracked blocked tab in memory. It does not save these original addresses to extension storage, include them in blocked-page addresses or upload them. They are discarded when no longer needed and may be lost when the extension or browser reloads or restarts.</p>
+<p>Clarity does not read page text, request or response bodies or headers, and does not use the browser’s browsing-history API.</p>
+<h2>No extension data uploads</h2>
+<p>This version does not send your settings, website addresses or session activity to the developer or an external service. It has no analytics, advertising, account service, payment processing, cloud connection or remotely loaded assets.</p>
+<p>Your browser vendor and extension store operate installation, review and update services under their own privacy policies. Those services may process information independently; this policy describes the extension itself, not those services or the websites you visit.</p>
+<h2>Export files</h2>
+<p>If you choose to export, Clarity creates a JSON file containing your saved settings. You choose where to keep it and whether to share it. It can reveal your session names, chosen websites and schedule, so treat it as private. Clarity does not upload the file. Any copies you share or back up are outside the extension’s control.</p>
+<h2>Storage lifetime and removal</h2>
+<p>Settings remain in your browser profile until you change or remove them, or the browser clears the extension’s storage. Uninstalling normally clears extension-local storage, but does not delete exported files or other copies you have made. Other browser profiles and the Android app have separate data; this version does not share settings with them.</p>
+<h2>Your controls</h2>
+<p>Clarity uses local storage and browser timers to save settings and apply schedules. You can change your sessions in Clarity, revoke website access, disable the extension or uninstall it through your browser’s extension settings. Without website access, Clarity cannot block your selected websites. Revoking access or disabling the extension does not itself erase saved settings.</p>
+<h2>Support and privacy questions</h2>
+<p>You can choose to email <a class="contact" href="mailto:tnicholson3701@gmail.com">tnicholson3701@gmail.com</a>. Your email address, message and any attachments are processed by the email provider and used to handle your support or privacy request. These emails are separate from the extension’s local data; the extension does not send them automatically.</p>
+<p>Send only what is needed to explain your question. Do not send passwords or payment details. Only attach an export if you choose to share the settings it contains.</p>
+<h2>Changes to this policy</h2>
+<p>Any future feature that sends data off your device will need an updated privacy notice and appropriate consent before activation. The effective date above identifies this policy.</p>
+</main>
+<footer class="footer container">
+<p>Clarity · Made by Thomas Nicholson</p>
+<nav aria-label="Footer"><a href="/clarity-website/">Home</a><a href="/clarity-website/privacy/">Website privacy</a><a class="contact" href="mailto:tnicholson3701@gmail.com">Extension support</a></nav>
+</footer>
+</body>
+</html>
